@@ -1,0 +1,15 @@
+{
+  "name": "agent-said-at",
+  "owner": {
+    "name": "hierrr",
+    "url": "https://github.com/hierrr"
+  },
+  "description": "agent-said-at — per-message timestamps for Claude Code.",
+  "plugins": [
+    {
+      "name": "agent-said-at",
+      "source": "./plugins/claude-code",
+      "description": "Inline [HH:MM:SS] stamps on every assistant message; each prompt's send time shown below it and handed to the model."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "agent-said-at",
+  "displayName": "agent-said-at",
+  "version": "0.1.0",
+  "description": "What time did you say? Inline [HH:MM:SS] stamps on every assistant message, plus each prompt's send time quietly handed to the model.",
+  "author": {
+    "name": "hierrr",
+    "url": "https://github.com/hierrr"
+  },
+  "homepage": "https://github.com/hierrr/agent-said-at",
+  "repository": "https://github.com/hierrr/agent-said-at",
+  "license": "MIT",
+  "keywords": ["timestamps", "time", "clock", "hooks", "messages"]
+}

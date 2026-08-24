@@ -1,0 +1,27 @@
+{
+  "description": "Show local timestamps when a prompt is sent and when a Codex turn completes.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$PLUGIN_ROOT/scripts/user-prompt-timestamp.sh\"",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$PLUGIN_ROOT/scripts/agent-output-timestamp.sh\"",
+            "timeout": 2
+          }
+        ]
+      }
+    ]
+  }
+}

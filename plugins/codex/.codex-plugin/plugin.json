@@ -1,0 +1,29 @@
+{
+  "name": "agent-said-at",
+  "version": "0.1.0",
+  "description": "What time did you say? Local timestamps for Codex prompts and completed turns.",
+  "author": {
+    "name": "hierrr",
+    "url": "https://github.com/hierrr"
+  },
+  "homepage": "https://github.com/hierrr/agent-said-at",
+  "repository": "https://github.com/hierrr/agent-said-at",
+  "license": "MIT",
+  "keywords": [
+    "timestamps",
+    "time",
+    "clock",
+    "hooks",
+    "messages"
+  ],
+  "interface": {
+    "displayName": "agent-said-at",
+    "shortDescription": "See when prompts were sent and turns completed.",
+    "longDescription": "Shows a local send-time marker for each prompt and marks when each turn completes without changing model context.",
+    "developerName": "hierrr",
+    "category": "Productivity",
+    "capabilities": [],
+    "websiteURL": "https://github.com/hierrr/agent-said-at",
+    "defaultPrompt": "Show local timestamps for my prompts and completed turns."
+  }
+}
