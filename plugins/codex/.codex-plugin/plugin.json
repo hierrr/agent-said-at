@@ -1,6 +1,6 @@
 {
   "name": "agent-said-at",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "What time did you say? Local timestamps for Codex prompts and completed turns.",
   "author": {
     "name": "hierrr",

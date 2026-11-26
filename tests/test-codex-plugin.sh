@@ -12,13 +12,13 @@ stop_output=$(printf '{}' | PLUGIN_ROOT="$plugin_root" sh -c "$stop_command")
 
 printf '%s' "$prompt_output" | jq -e '
   .continue == true and
-  (.systemMessage | test("^↑ [0-9]{2}:[0-9]{2}:[0-9]{2}$")) and
+  (.systemMessage | test("^↑ [0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$")) and
   (has("hookSpecificOutput") | not)
 ' >/dev/null
 
 printf '%s' "$stop_output" | jq -e '
   .continue == true and
-  (.systemMessage | test("^✓ [0-9]{2}:[0-9]{2}:[0-9]{2}$"))
+  (.systemMessage | test("^✓ [0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$"))
 ' >/dev/null
 
 printf 'Codex plugin hooks passed.\n'

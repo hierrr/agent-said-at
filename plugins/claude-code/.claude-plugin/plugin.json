@@ -1,8 +1,8 @@
 {
   "name": "agent-said-at",
   "displayName": "agent-said-at",
-  "version": "0.1.0",
-  "description": "What time did you say? Inline [HH:MM:SS] stamps on every assistant message, plus each prompt's send time quietly handed to the model.",
+  "version": "0.1.1",
+  "description": "What time did you say? Inline [YYYY-MM-DD HH:MM:SS] stamps on every assistant message, plus each prompt's send time quietly handed to the model.",
   "author": {
     "name": "hierrr",
     "url": "https://github.com/hierrr"

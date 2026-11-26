@@ -9,7 +9,7 @@
     {
       "name": "agent-said-at",
       "source": "./plugins/claude-code",
-      "description": "Inline [HH:MM:SS] stamps on every assistant message; each prompt's send time shown below it and handed to the model."
+      "description": "Inline [YYYY-MM-DD HH:MM:SS] stamps on every assistant message; each prompt's send time shown below it and handed to the model."
     }
   ]
 }

@@ -10,5 +10,5 @@
 #                      ask that?" is answerable.
 #
 # Uses only printf and date; no jq, no dependencies.
-stamp=$(date '+%H:%M:%S %Z')
-printf '{"systemMessage": "%s", "hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": "Message sent at %s"}}' "${stamp%% *}" "$stamp"
+stamp=$(date '+%Y-%m-%d %H:%M:%S %Z')
+printf '{"systemMessage": "%s", "hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": "Message sent at %s"}}' "${stamp% *}" "$stamp"
