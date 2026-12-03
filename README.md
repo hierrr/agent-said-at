@@ -2,7 +2,7 @@
 
 > "What time did you say?"
 
-Per-message timestamps for **Claude Code** and **Codex CLI** — small shell hooks, display-only, no services, nothing phoned home. All stamps use the local date and time in `YYYY-MM-DD HH:MM:SS` format.
+Per-message timestamps for **Claude Code** and **Codex CLI**, plus recent input/response times in the **Antigravity CLI** status line. Small local hooks, no services, nothing phoned home. All stamps use the local date and time in `YYYY-MM-DD HH:MM:SS` format.
 
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
@@ -39,6 +39,16 @@ Per-message timestamps for **Claude Code** and **Codex CLI** — small shell hoo
 
 - `UserPromptSubmit` shows the send time. Unlike Claude Code, Codex also renders a hook's model-facing context on screen, so handing it the time there would print the same stamp twice — the Codex side stays display-only.
 - `Stop` shows when the turn completed.
+
+**Antigravity CLI** — a line below the built-in status shows the latest prompt's send time and the most recent completed text response in that turn:
+
+```
+↑ 2026-12-03 19:49:46 · ✓ 2026-12-03 19:52:03
+```
+
+- A new prompt clears the previous response time to `—`. Tool-only model calls do not create a response stamp, and repeated model calls do not duplicate the prompt time.
+- The hooks store only local timestamp metadata and return `{}`. No text is injected into the conversation or model context. Headless `-p`/`--print`/`--prompt` and ACP runs are excluded.
+- This is a recent-time display, not a stamp beside every historical message. Antigravity's inline `user_markdown` hook output currently fails inside the CLI; reproduced on 1.5.23. See [upstream issue #1394](https://github.com/google-antigravity/antigravity-cli/issues/1394). The [supported status line](https://antigravity.google/docs/cli/statusline) avoids that path.
 
 ## Install
 
@@ -78,6 +88,18 @@ codex plugin add agent-said-at@agent-said-at
 
 Start a new conversation, open `/hooks`, and trust the two plugin-bundled hooks. No files are copied into `~/.codex/hooks/`.
 
+### Antigravity
+
+From a checkout of this repository, run:
+
+```sh
+python3 plugins/antigravity/install.py
+```
+
+The installer copies the runtime into `~/.local/share/agent-said-at/antigravity`, merges only the `agent-said-at` entry in `~/.gemini/config/hooks.json`, and adds a stacked `statusLine` to `~/.gemini/antigravity-cli/settings.json`. Other hooks and settings are preserved; existing JSON files are backed up before changes. Restart Antigravity CLI and send a prompt to see the times.
+
+An existing custom status line is preserved: installation stops before making changes instead of replacing it. For a manually combined status line, run `python3 /path/to/plugins/antigravity/scripts/timestamp.py statusline` with Antigravity's JSON payload on stdin. Both the timestamp hooks and that status-line command are needed.
+
 ## Update
 
 After a new version is published to GitHub, update each machine that uses the plugin. Updating a development checkout alone does not update the installed plugin cache. You do not need to uninstall first.
@@ -101,19 +123,23 @@ Let running work finish before restarting. Use `codex resume` in the CLI, or reo
 
 If Codex asks you to review the hooks again, trust them in `/hooks`. See the [Claude Code update guide](https://code.claude.com/docs/en/plugins/install#keep-plugins-updated) and [Codex marketplace guide](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli).
 
+**Antigravity** — update the checkout, rerun `python3 plugins/antigravity/install.py`, then restart the CLI. Rerunning preserves a disabled hook and does not overwrite unrelated settings.
+
 ## Requirements
 
 - **Claude Code display hook:** `jq` — preinstalled on macOS 15+; elsewhere `sudo apt-get install jq` (Linux) or `winget install jqlang.jq` (Windows). If it's missing, agent-said-at tells you once at session start and otherwise stays off without breaking anything.
 - **Codex hooks:** plain POSIX `sh` — no dependencies.
+- **Antigravity:** Python 3 on macOS/Linux (or WSL); an Antigravity CLI with lifecycle hooks and custom status lines. Verified with 1.5.23.
 
 ## Windows (beta)
 
-All hooks here are Bourne-shell scripts. On native Windows, Claude Code runs command hooks through PowerShell unless Git Bash is installed; with Git Bash present this should work, but it is untested. Treat native Windows as beta — WSL is the supported path.
+The Claude/Codex hooks are Bourne-shell scripts. On native Windows, Claude Code runs command hooks through PowerShell unless Git Bash is installed; with Git Bash present this should work, but it is untested. Treat native Windows as beta — WSL is the supported path. Antigravity's Python integration supports macOS/Linux and WSL, not native Windows.
 
 ## Uninstall
 
 - **Claude Code:** `/plugin uninstall agent-said-at@agent-said-at`
 - **Codex:** `codex plugin remove agent-said-at@agent-said-at`
+- **Antigravity:** from this checkout, `python3 plugins/antigravity/install.py --uninstall`, then restart the CLI. Only its own hooks, status-line configuration, and installed runtime are removed.
 
 ## License
 

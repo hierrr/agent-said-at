@@ -1,0 +1,9 @@
+{
+  "name": "agent-said-at",
+  "version": "0.1.0",
+  "description": "Local prompt and response timestamps for interactive Antigravity CLI conversations.",
+  "author": {"name": "hierrr", "url": "https://github.com/hierrr"},
+  "homepage": "https://github.com/hierrr/agent-said-at",
+  "repository": "https://github.com/hierrr/agent-said-at",
+  "license": "MIT"
+}

@@ -1,0 +1,18 @@
+{
+  "agent-said-at": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/timestamp.py PreInvocation",
+        "timeout": 2
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/timestamp.py PostInvocation",
+        "timeout": 2
+      }
+    ]
+  }
+}
